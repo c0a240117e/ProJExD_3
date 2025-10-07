@@ -3,6 +3,7 @@ import random
 import sys
 import time
 import pygame as pg
+import math
 
 
 WIDTH = 1100  # ゲームウィンドウの幅
@@ -56,6 +57,7 @@ class Bird:
         self.img = __class__.imgs[(+5, 0)]
         self.rct: pg.Rect = self.img.get_rect()
         self.rct.center = xy
+        self.dire=(+5,0)
 
     def change_img(self, num: int, screen: pg.Surface):
         """
@@ -82,6 +84,8 @@ class Bird:
             self.rct.move_ip(-sum_mv[0], -sum_mv[1])
         if not (sum_mv[0] == 0 and sum_mv[1] == 0):
             self.img = __class__.imgs[tuple(sum_mv)]
+        if sum_mv != [0,0]:
+            self.dire = sum_mv
         screen.blit(self.img, self.rct)
 
 
@@ -98,7 +102,9 @@ class Beam:
         self.rct = self.img.get_rect()  # ビームRect
         self.rct.centery = bird.rct.centery  # こうかとんの中心縦座標
         self.rct.left = bird.rct.right  # こうかとんの右座標
-        self.vx, self.vy = +5, 0
+        self.vx, self.vy = 
+        XY = math.atan2(-self.vy,self.vx) 
+        pg.transform.rotozoom(math.degrees(XY)) 
 
     def update(self, screen: pg.Surface):
         """
@@ -143,8 +149,12 @@ class Bomb:
 
 class Score:
     """
+    スコアの表示に関するクラス
     """
     def __init__(self):
+        """
+        表示するスコアのフォントの設定
+        """
         self.fonto = pg.font.SysFont("hgp創英角ポップ体",30)
         self.point = 0
         self.img = self.fonto.render("SCORE:"+str(self.point),True,(0,0,255))
@@ -152,6 +162,9 @@ class Score:
         self.rct.center = (100,HEIGHT-50)
 
     def update(self,screen:pg.Surface):
+        """
+        スコアが加算された際の変化を取り入れるためにimgを更新する
+        """
         self.img = self.fonto.render("SCORE:"+str(self.point),True,(0,0,255))
         screen.blit(self.img, self.rct)   
         
